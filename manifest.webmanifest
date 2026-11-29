@@ -2,7 +2,7 @@
   "name": "Jackpot Heaven",
   "short_name": "Jackpot Heaven",
   "description": "Heavenly jackpots, fast cashouts and a team that actually answers. 18+.",
-  "id": "/",
+  "id": "/jackpot-heaven-app",
   "start_url": "/?source=homescreen",
   "scope": "/",
   "display": "standalone",
