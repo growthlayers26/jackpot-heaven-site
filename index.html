@@ -596,6 +596,7 @@
   .ios-share-arrow b { color: var(--gold); font-size: 34px; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
   @keyframes iosBounce { 50% { transform: translate(-50%, 8px); } }
   .install-steps { counter-reset: none; }
+  .promo-fine { font-size: 13px; color: var(--muted, #9aa3c0); margin-top: -4px; }
 </style>
 </head>
 <body id="top">
@@ -637,15 +638,15 @@
       <li><span>100% bonus</span> on your first deposit</li>
       <li><span>$3 Free Play</span> for new players</li>
       <li><span>Refer a friend</span>: get $20</li>
-      <li><span>7-day streak</span>: $5 every week</li>
-      <li><span>Fast cashouts</span>: up to $500 within 24 hours</li>
+      <li><span>7-day streak</span>: $5 for 7 days in a row</li>
+      <li><span>Fast cashouts</span>: up to $500 paid within 24 hours</li>
     </ul>
     <ul aria-hidden="true">
       <li><span>100% bonus</span> on your first deposit</li>
       <li><span>$3 Free Play</span> for new players</li>
       <li><span>Refer a friend</span>: get $20</li>
-      <li><span>7-day streak</span>: $5 every week</li>
-      <li><span>Fast cashouts</span>: up to $500 within 24 hours</li>
+      <li><span>7-day streak</span>: $5 for 7 days in a row</li>
+      <li><span>Fast cashouts</span>: up to $500 paid within 24 hours</li>
     </ul>
   </div>
 </div>
@@ -730,7 +731,7 @@
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Jackpot Heaven · 18+</p>
-        <a class="hero-offer" href="#promotions"><b>NEW</b> 100% first-deposit bonus + $3 Free Play →</a>
+        <a class="hero-offer" href="#promotions"><b>NEW</b> $3 Free Play + 100% on your first deposit →</a>
         <h1>Heavenly jackpots.<br><em>Royal payouts.</em></h1>
         <p class="lead">An online gaming lounge with daily games, fast cashouts and a team that actually answers. No forms, no hoops. One message and you're in.</p>
         <div class="cta-row">
@@ -753,8 +754,8 @@
   <!-- Trust strip -->
   <div class="strip">
     <ul class="wrap stats">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><strong>$500 in 24h</strong><span>Fast, no-minimum cashouts</span></div></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Secure checkout</strong><span>Stripe &amp; PayPal</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><strong>Paid within 24h</strong><span>Up to $500 a day, no minimum</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><strong>Secure checkout</strong><span>Cash App, cards, PayPal, Chime</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><div><strong>Real people</strong><span>Support that answers</span></div></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 4.5 8l4.5 4 3-7 3 7 4.5-4L21 18z"/><path d="M3 21h18"/></svg><div><strong>100% match</strong><span>On your first deposit</span></div></li>
     </ul>
@@ -765,7 +766,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Promotions</p>
-        <h2>Bonuses on us. Every week.</h2>
+        <h2>Bonuses on us.</h2>
         <p class="lead">Every offer is added by a real person on our team. Tap <strong>Claim</strong>, tell us in chat, and we'll load it.</p>
       </div>
       <div class="promos">
@@ -773,8 +774,9 @@
           <div>
             <span class="promo-tag">New players</span>
             <h3>100% first-deposit bonus</h3>
-            <p>We double your first deposit. Whatever you load the first time, we match it dollar for dollar.</p>
-            <input class="ref-inline" type="text" maxlength="60" autocomplete="off" data-ref-inline placeholder="Referred by a friend? Their name or code (optional)" aria-label="Who referred you (optional)">
+            <p>Your first deposit, matched dollar for dollar by our team. Load once, play with double.</p>
+            <p class="promo-fine">One time, on your first deposit. Not available if a friend referred you (they get $20 instead).</p>
+            <input class="ref-inline" type="text" maxlength="60" autocomplete="off" data-ref-inline placeholder="Referred by a friend? Their name or code" aria-label="Who referred you">
             <div class="cta-row">
               <button class="btn btn-primary" type="button" data-topup>Top up now</button>
               <button class="btn btn-ghost" type="button" data-claim="first-deposit-bonus">Claim in chat</button>
@@ -820,9 +822,9 @@
         <article class="promo wide">
           <div>
             <span class="promo-tag">Weekly reward</span>
-            <h3>7-day streak: $5 every 7 days</h3>
+            <h3>7-day streak: $5</h3>
             <p>Deposit on 7 back-to-back days and claim <strong>$5</strong> on day 7.</p>
-            <p class="streak-note">Every deposit our team loads counts as a day (Free Play doesn't count). Days reset at midnight Eastern. Miss a day and the streak restarts at Day 1.</p>
+            <p class="streak-note">Free Play doesn't count as a deposit. Days reset at midnight Eastern. Miss a day and the streak restarts at Day 1.</p>
             <p class="streak-status" data-streak-status hidden></p>
             <div class="cta-row"><button class="btn btn-primary btn-sm" type="button" data-claim="daily-reward" data-weekly>Claim weekly reward</button></div>
           </div>
@@ -837,7 +839,7 @@
           </ol>
         </article>
       </div>
-      <p class="promo-foot">Bonuses are added by our team after your payment is confirmed. One welcome bonus per player. <a href="#policies">Bonus terms</a> · 18+</p>
+      <p class="promo-foot">Deposit bonuses are added by our team once your payment is confirmed. One welcome bonus per player. <a href="#policies">Bonus terms</a> · 18+</p>
     </div>
   </section>
 
@@ -890,7 +892,7 @@
         <article class="game">
           <div class="game-logo"><img src="assets/games/firekirin-logo.png" alt="Fire Kirin" loading="lazy"></div>
           <h3>Fire Kirin</h3>
-          <p>High-energy floor for players who want the big swings.</p>
+          <p>Fast-paced fish games with a big, bright floor.</p>
           <a class="btn btn-ghost btn-sm" href="https://start.firekirin.xyz:8580/" target="_blank" rel="noopener noreferrer">Download</a>
         </article>
         <article class="game">
@@ -911,7 +913,7 @@
       <div class="sec-head">
         <p class="eyebrow">Player reviews</p>
         <h2>What players say</h2>
-        <p class="lead">Every review comes from a real player who signed in with Google. We show the good and the not-so-good.</p>
+        <p class="lead">Every review comes from a real player who signed in with Google, and is read by our team before it goes up.</p>
         <div class="rev-summary" data-rev-summary hidden>
           <strong data-rev-avg></strong>
           <div><span class="stars-row" data-rev-stars></span><small data-rev-total></small></div>
@@ -951,15 +953,15 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Trust &amp; policies</p>
-        <h2>Posted openly. No fine print.</h2>
+        <h2>Our terms, in plain words.</h2>
       </div>
       <div class="policies">
         <div class="policy feature">
           <h3>Cashout policy</h3>
           <ul>
-            <li>No minimum cashout. Cash out anytime</li>
-            <li>Your balance just needs to be above your deposit</li>
-            <li>Maximum cashout: $500 within 24 hours</li>
+            <li>No minimum cashout</li>
+            <li>You can cash out once your balance is above your deposit</li>
+            <li>Up to $500 is paid within 24 hours</li>
             <li>Remaining amount can be cashed out after 24 hours</li>
             <li>Fast transaction processing</li>
           </ul>
@@ -967,7 +969,7 @@
         <div class="policy">
           <h3>Deposits</h3>
           <ul>
-            <li>Cash App Pay, Apple Pay, Google Pay, PayPal and any debit or credit card</li>
+            <li>Cash App Pay, Apple Pay, Google Pay, PayPal, Chime and any debit or credit card</li>
             <li>Quick, straightforward deposits</li>
             <li>Message us any time with questions</li>
           </ul>
@@ -984,7 +986,7 @@
         </div>
       </div>
       <figure class="policy-card"><img src="assets/cashout-policy.jpg" alt="Jackpot Heaven cashout policy: no minimum cashout, balance must be above your deposit, up to $500 within 24 hours, the rest after 24 hours, fast processing" loading="lazy" width="900" height="1205"></figure>
-      <p class="policy-foot">These are the terms we pay out on. No surprises at cashout.</p>
+      <p class="policy-foot">These are the terms we pay out on, so you know before you play.</p>
     </div>
   </section>
 
@@ -1001,7 +1003,7 @@
       </details>
       <details>
         <summary>Is there a minimum cashout?</summary>
-        <p>No minimum. You can cash out anytime your balance is above your deposit.</p>
+        <p>No minimum. You can cash out once your balance is above your deposit.</p>
       </details>
       <details>
         <summary>How fast are cashouts?</summary>
@@ -1009,7 +1011,7 @@
       </details>
       <details>
         <summary>Which payment methods do you take?</summary>
-        <p>Tap <strong>Top up</strong> to pay with Cash App Pay, Apple Pay, Google Pay, PayPal, or any Visa, Mastercard, Amex, Discover or Chime debit card. Prefer Venmo or something else? Message us and we'll sort it out.</p>
+        <p>Tap <strong>Top up</strong> to pay with Cash App Pay, Apple Pay, Google Pay, PayPal, or any Visa, Mastercard, Amex or Discover card. Chime works too, and Venmo shows up in PayPal when it's offered to you. Something else? Message us.</p>
       </details>
       <details>
         <summary>How do I claim a bonus?</summary>
@@ -1088,11 +1090,11 @@
     <div class="install-icon"><img src="assets/icons/icon-192.png" alt=""><span class="install-badge">FREE</span></div>
     <div>
       <strong id="install-title">Play faster with the Jackpot Heaven app</strong>
-      <small>No app store. Installs in 5 seconds.</small>
+      <small>No app store, nothing to download.</small>
     </div>
   </div>
   <ul class="install-perks">
-    <li><span aria-hidden="true">⚡</span> One tap to top up and jump into your games</li>
+    <li><span aria-hidden="true">⚡</span> Top up and reach your games faster</li>
     <li><span aria-hidden="true">💬</span> Your host is right there whenever you need them</li>
     <li><span aria-hidden="true">🔥</span> Never miss a day of your <b>$5 streak</b></li>
   </ul>
@@ -1566,7 +1568,7 @@
     if (!CHAT_URL) return; // reviews live on the chat server; none until it is configured
     fetch(REVIEWS_URL).then(function (r) { return r.json(); }).then(function (data) {
       allReviews = data.reviews || [];
-      if (data.count) {
+      if (data.count >= 5) {   // a star average from one or two reviews says little
         document.querySelector("[data-rev-avg]").textContent = data.average.toFixed(1);
         document.querySelector("[data-rev-stars]").textContent = starText(Math.round(data.average));
         document.querySelector("[data-rev-total]").textContent = "from " + data.count + " verified player" + (data.count === 1 ? "" : "s");
@@ -1679,7 +1681,7 @@
     });
     status.hidden = false;
     if (!id || !CHAT_URL) {
-      status.textContent = "Sign in to see your streak. Every deposit our team loads counts as a day.";
+      status.textContent = "Sign in to see your streak.";
       btn.textContent = "Sign in to track my streak";
       return;
     }
