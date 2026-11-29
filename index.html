@@ -570,6 +570,7 @@
   .streak li.reached { background: linear-gradient(160deg, #f7dc8f, #e3b04b) !important; border-color: var(--gold) !important; }
   .streak li.reached b, .streak li.reached small { color: #1a1305 !important; }
   .optin-note { font-size: 13px; color: var(--muted); margin: 4px 0 14px; text-align: left; }
+  #signin .signin-msg:empty { display: none; }
 </style>
 </head>
 <body id="top">
@@ -672,14 +673,13 @@
   <div class="signin-out">
     <p class="eyebrow">Sign in</p>
     <h2 id="signin-title">Sign in to chat with us</h2>
-    <p class="topup-lead">Sign in once with Google. Your chat and its history stay with you on your phone, computer or any browser.</p>
+    <p class="topup-lead">One Google sign-in keeps your chat on every device.</p>
     <div class="inapp" hidden>
       <p>Google doesn't allow sign-in inside the Facebook or Instagram app. Open this page in your browser to sign in and chat with us.</p>
       <a class="btn btn-primary btn-sm" data-open-browser href="#">Open in browser</a>
       <p class="inapp-alt" style="margin:12px 0 8px">Didn't open? Tap <strong>•••</strong> at the top and choose <strong>Open in browser</strong>, or copy the link:</p>
       <button class="btn btn-ghost btn-sm" type="button" data-copy-link>Copy link</button>
     </div>
-    <p class="optin-note">By signing in you'll get bonus alerts, streak reminders and promos by email. Unsubscribe anytime from any email or your account.</p>
     <div class="gsi-box" id="gsi-button"></div>
   </div>
   <div class="signin-state" hidden>
@@ -696,7 +696,7 @@
     </div>
   </div>
   <p class="signin-msg" role="status" aria-live="polite"></p>
-  <p class="topup-note">18+ only. We use your Google name and email to keep your chat history, send our team's replies when you're offline, and to email you bonuses and reminders (unsubscribe anytime).</p>
+  <p class="topup-note">18+ only. Signing in adds you to our bonus and reminder emails. Unsubscribe anytime.</p>
 </dialog>
 
 <main>
