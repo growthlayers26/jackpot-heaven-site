@@ -1298,10 +1298,12 @@
   (function () {
     var btn = signin.querySelector("[data-open-browser]");
     var ua = navigator.userAgent || "";
-    var here = location.host + location.pathname + location.search;
+    // Only carry a validated referral code across (never the raw address) into the app-switch link.
+    var refm = location.search.match(/[?&]ref=((?:JH|MPP)-[A-Z0-9]{6})(?:&|$)/i);
+    var here = location.host + location.pathname + (refm ? "?ref=" + encodeURIComponent(refm[1].toUpperCase()) : "");
     if (/Android/i.test(ua)) {
       btn.textContent = "Open in Chrome";
-      btn.href = "intent://" + here + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+      btn.href = "intent://" + here + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent("https://" + here) + ";end";
     } else if (/iPhone|iPad|iPod/i.test(ua)) {
       btn.textContent = "Open in Safari";
       btn.href = "x-safari-https://" + here;
