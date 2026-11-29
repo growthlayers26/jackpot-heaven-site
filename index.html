@@ -571,6 +571,31 @@
   .streak li.reached b, .streak li.reached small { color: #1a1305 !important; }
   .optin-note { font-size: 13px; color: var(--muted); margin: 4px 0 14px; text-align: left; }
   #signin .signin-msg:empty { display: none; }
+  /* ===== install prompt v2 (conversion) ===== */
+  .install { padding: 20px 18px 16px !important; border-radius: 20px !important; border: 1px solid transparent !important;
+    background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, linear-gradient(135deg, var(--gold), rgba(255,255,255,.08) 45%, var(--gold)) border-box !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55), 0 0 40px rgba(233,196,106,.12) !important; }
+  .install .install-x { position: absolute; top: 12px; right: 12px; margin: 0; }
+  .install-hero { display: flex; align-items: center; gap: 14px; padding-right: 30px; }
+  .install-icon { position: relative; flex: none; }
+  .install-icon img { width: 60px; height: 60px; border-radius: 16px; display: block; box-shadow: 0 0 0 2px rgba(233,196,106,.5), 0 8px 22px rgba(233,196,106,.28); }
+  .install-badge { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #1a1305; font: 800 9px/1 Poppins, sans-serif; letter-spacing: 1px; padding: 3px 6px; border-radius: 999px; }
+  .install-hero strong { display: block; font: 700 17px/1.25 Poppins, sans-serif; }
+  .install-hero small { display: block; color: var(--gold); font-size: 13px; margin-top: 3px; font-weight: 600; }
+  .install-perks { list-style: none; margin: 14px 0 4px; padding: 0; display: grid; gap: 8px; }
+  .install-perks li { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--text); background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+  .install-perks li span { font-size: 17px; }
+  .install-perks b { color: var(--gold); }
+  .install .install-actions { flex-direction: column; gap: 6px; margin-top: 14px; }
+  .install .install-go { width: 100%; font-size: 16px; padding: 14px; animation: installPulse 2.4s ease-in-out infinite; }
+  .install-later { background: none; border: 0; color: var(--muted); font-size: 13px; padding: 6px; cursor: pointer; }
+  @keyframes installPulse { 50% { box-shadow: 0 0 0 6px rgba(233,196,106,.18); } }
+  @media (prefers-reduced-motion: reduce) { .install .install-go { animation: none; } }
+  .ios-share-arrow { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; animation: iosBounce 1.2s ease-in-out infinite; }
+  .ios-share-arrow span { background: var(--gold); color: #1a1305; font: 700 13px Poppins, sans-serif; padding: 6px 12px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+  .ios-share-arrow b { color: var(--gold); font-size: 34px; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  @keyframes iosBounce { 50% { transform: translate(-50%, 8px); } }
+  .install-steps { counter-reset: none; }
 </style>
 </head>
 <body id="top">
@@ -1058,27 +1083,31 @@
 </footer>
 
 <div class="install" role="dialog" aria-labelledby="install-title" hidden>
-  <div class="install-row">
-    <img src="assets/icons/icon-192.png" alt="">
+  <button class="install-x" type="button" aria-label="Close" data-install-close>×</button>
+  <div class="install-hero">
+    <div class="install-icon"><img src="assets/icons/icon-192.png" alt=""><span class="install-badge">FREE</span></div>
     <div>
-      <strong id="install-title">Get the Jackpot Heaven app</strong>
-      <small>Add it to your home screen. One tap to play, chat and claim bonuses.</small>
+      <strong id="install-title">Play faster with the Jackpot Heaven app</strong>
+      <small>No app store. Installs in 5 seconds.</small>
     </div>
-    <button class="install-x" type="button" aria-label="Close" data-install-close>×</button>
   </div>
+  <ul class="install-perks">
+    <li><span aria-hidden="true">⚡</span> One tap to top up and jump into your games</li>
+    <li><span aria-hidden="true">💬</span> Your host is right there whenever you need them</li>
+    <li><span aria-hidden="true">🔥</span> Never miss a day of your <b>$5 streak</b></li>
+  </ul>
   <ol class="install-steps" data-install-steps-android hidden>
     <li>Tap the <b>⋮</b> menu at the top right of Chrome</li>
     <li>Tap <b>Install app</b> or <b>Add to Home screen</b></li>
     <li>Tap <b>Install</b> and you're done!</li>
   </ol>
   <ol class="install-steps" data-install-steps hidden>
-    <li>Tap <b>Share</b> <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> at the bottom of Safari</li>
-    <li>Scroll down and tap <b>Add to Home Screen</b></li>
-    <li>Tap <b>Add</b> and you're done!</li>
+    <li>Tap <b>Share</b> <svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> at the bottom of the screen</li>
+    <li>Tap <b>Add to Home Screen</b>, then <b>Add</b></li>
   </ol>
   <div class="install-actions">
-    <button class="btn btn-ghost btn-sm" type="button" data-install-close>Not now</button>
-    <button class="btn btn-primary btn-sm" type="button" data-install-go>Install</button>
+    <button class="btn btn-primary install-go" type="button" data-install-go>Install the app</button>
+    <button class="install-later" type="button" data-install-close>Maybe later</button>
   </div>
 </div>
 
@@ -1414,15 +1443,34 @@
     if (canShow()) setTimeout(show, 2500);
 
     box.querySelectorAll("[data-install-close]").forEach(function (b) { b.addEventListener("click", function () { hide(true); }); });
-    box.querySelector("[data-install-go]").addEventListener("click", function () {
-      if (deferred) {
-        deferred.prompt();
-        deferred.userChoice.then(function (r) { deferred = null; hide(r.outcome !== "accepted"); });
-      } else {
-        box.querySelector(/Android/.test(ua) ? "[data-install-steps-android]" : "[data-install-steps]").hidden = false;
-        this.textContent = "Got it"; this.onclick = function () { hide(true); };
+    var goBtn = box.querySelector("[data-install-go]");
+    var isIOS = /iPhone|iPad|iPod/.test(ua);
+    // Label the button for what will actually happen on this phone.
+    function labelGo() { goBtn.textContent = deferred ? "Install now" : (isIOS ? "Show me how" : "Install the app"); }
+    labelGo();
+    window.addEventListener("beforeinstallprompt", function () { setTimeout(labelGo, 0); });
+    // iPhone: Apple doesn't allow one-tap installs, so point right at Safari's Share button.
+    function iosArrow(on) {
+      var el = document.querySelector(".ios-share-arrow");
+      if (on && !el) {
+        el = document.createElement("div"); el.className = "ios-share-arrow"; el.setAttribute("aria-hidden", "true");
+        el.innerHTML = "<span>Tap Share</span><b>↓</b>"; document.body.appendChild(el);
+      } else if (!on && el) { el.remove(); }
+    }
+    goBtn.addEventListener("click", function () {
+      if (deferred) {   // Android Chrome: real one-tap install
+        var d = deferred; deferred = null;
+        d.prompt();
+        d.userChoice.then(function (r) { if (r.outcome === "accepted") hide(false); else { labelGo(); } });
+        return;
       }
+      if (goBtn.dataset.step === "shown") { iosArrow(false); hide(true); return; }
+      box.querySelector(isIOS ? "[data-install-steps]" : "[data-install-steps-android]").hidden = false;
+      box.querySelector(".install-perks").hidden = true;
+      if (isIOS && isIOSSafari) iosArrow(true);
+      goBtn.dataset.step = "shown"; goBtn.textContent = "Done";
     });
+    box.querySelectorAll("[data-install-close]").forEach(function (b) { b.addEventListener("click", function () { iosArrow(false); }); });
     // Always-there "Get the app" links (phones, not already running as the app), so installing
     // never depends on the timed popup. Chrome won't fire its own prompt when it thinks the app
     // is already installed from this address (e.g. the old casino), so the steps cover that too.
