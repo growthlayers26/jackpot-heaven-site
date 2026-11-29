@@ -1458,18 +1458,30 @@
       } else if (!on && el) { el.remove(); }
     }
     goBtn.addEventListener("click", function () {
-      if (deferred) {   // Android Chrome: real one-tap install
-        var d = deferred; deferred = null;
-        d.prompt();
-        d.userChoice.then(function (r) { if (r.outcome === "accepted") hide(false); else { labelGo(); } });
+      if (deferred) {   // Android: the phone's own install popup
+        var d = deferred, answered = false; deferred = null;
+        // If the browser silently refuses (it sometimes does), fall straight back to the steps
+        // so the tap never "does nothing".
+        var fallback = setTimeout(function () { if (!answered) showSteps(); }, 1500);
+        try {
+          var p = d.prompt();
+          if (p && p.catch) p.catch(function () { clearTimeout(fallback); showSteps(); });
+          d.userChoice.then(function (r) {
+            answered = true; clearTimeout(fallback);
+            if (r.outcome === "accepted") hide(false); else labelGo();
+          });
+        } catch (err) { clearTimeout(fallback); showSteps(); }
         return;
       }
       if (goBtn.dataset.step === "shown") { iosArrow(false); hide(true); return; }
+      showSteps();
+    });
+    function showSteps() {
       box.querySelector(isIOS ? "[data-install-steps]" : "[data-install-steps-android]").hidden = false;
       box.querySelector(".install-perks").hidden = true;
       if (isIOS && isIOSSafari) iosArrow(true);
       goBtn.dataset.step = "shown"; goBtn.textContent = "Done";
-    });
+    }
     box.querySelectorAll("[data-install-close]").forEach(function (b) { b.addEventListener("click", function () { iosArrow(false); }); });
     // Always-there "Get the app" links (phones, not already running as the app), so installing
     // never depends on the timed popup. Chrome won't fire its own prompt when it thinks the app
