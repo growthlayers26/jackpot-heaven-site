@@ -1,0 +1,51 @@
+name: Uptime monitor
+# Checks both sites and their chat/sign-in services every 10 minutes from GitHub's US servers.
+# Any failure opens one "Site down" issue (GitHub emails the repo owner); it closes itself on recovery.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+concurrency: uptime
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check endpoints
+        id: check
+        run: |
+          fail=""
+          check () {
+            for try in 1 2 3; do
+              code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$2")
+              [ "$code" = "200" ] && { echo "OK   $1"; return; }
+              sleep 15
+            done
+            echo "DOWN $1 ($2 -> $code)"; fail="$fail- **$1**: $2 returned $code%0A"
+          }
+          check "Jackpot Heaven website" "https://jackpotheaven.online/"
+          check "Jackpot Heaven chat + sign-in" "https://chat.jackpotheaven.online/jh-auth/health"
+          check "Jackpot Heaven casino" "https://play.jackpotheaven.online/healthz"
+          check "Mega Payout Paradise website" "https://megapayoutparadise.online/"
+          check "Mega Payout Paradise chat + sign-in" "https://chat.megapayoutparadise.online/mpp-auth/health"
+          check "Chat dashboard (agents)" "https://chat.megapayoutparadise.online/app/login"
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+      - name: Open or close the outage issue
+        uses: actions/github-script@v7
+        env:
+          FAIL: ${{ steps.check.outputs.fail }}
+        with:
+          script: |
+            const fail = decodeURIComponent((process.env.FAIL || "").replace(/%0A/g, "\n")).trim();
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: "open", labels: "outage" });
+            if (fail) {
+              const body = `These checks failed (3 tries each, from GitHub's US servers):\n\n${fail}\n\nChecked at ${new Date().toISOString()}. This issue closes itself when everything is back up.`;
+              if (!open.length) await github.rest.issues.create({ ...context.repo, title: "🚨 Site down", body, labels: ["outage"] });
+              else await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body: "Still failing:\n\n" + fail });
+            } else {
+              for (const i of open) {
+                await github.rest.issues.createComment({ ...context.repo, issue_number: i.number, body: "✅ Everything is back up." });
+                await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: "closed" });
+              }
+            }
