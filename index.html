@@ -1779,11 +1779,9 @@
 
 <script>
   // ===== Edit these =====
-  // FACEBOOK_URL: your Jackpot Heaven Facebook page.
   // MESSAGE_URL:  no longer used: every "Message us" opens the live chat (Chatwoot).
   // CHAT_TOKEN:   the Website inbox token from Chatwoot (Settings → Inboxes → your website inbox).
   //               Leave empty to turn the on-site chat off.
-  var FACEBOOK_URL = "https://www.facebook.com/jackpotheaven";
   var MESSAGE_URL = "#"; // no Messenger: every Message us button opens the website chat
   var CHAT_URL = "https://chat.jackpotheaven.online";
   var CHAT_TOKEN = "g4maZrFzLGZDQLzNNCm8ZpSx";
@@ -1831,7 +1829,6 @@
   // Opening the chat from inside the panel closes the panel first.
   topup.querySelector("[data-message]").addEventListener("click", function () { topup.close(); });
 
-  document.querySelectorAll("[data-facebook]").forEach(function (a) { a.href = FACEBOOK_URL; });
   document.querySelectorAll("[data-message]").forEach(function (a) {
     // Every "Message us" opens our live chat on this page. Players sign in with Google first,
     // so they always land back in their own conversation.
