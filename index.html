@@ -1271,6 +1271,17 @@
   .game .more-list .link-btn { display: block; width: 100%; padding: 10px 6px; font-size: 16px; text-align: center; border-radius: 10px; }
   .game .more-list .link-btn:hover { background: rgba(255,255,255,.05); }
   @media (max-width: 760px) { .game h3 { font-size: 19px; letter-spacing: .03em; } }
+
+  /* HOT badge: the games players loaded most this week (from /wallet/enabled "hot"). */
+  .game { position: relative; }
+  .hot-badge { position: absolute; top: 10px; left: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px 5px 7px; border-radius: 999px; font: 700 13px/1 Poppins, sans-serif; letter-spacing: .08em; color: #fff;
+    background: linear-gradient(135deg, #ff7a18, #e0261b); box-shadow: 0 6px 16px -6px rgba(255,90,20,.9), inset 0 1px 0 rgba(255,255,255,.35); }
+  .hot-flame { display: inline-block; font-size: 16px; transform-origin: 50% 90%; animation: hotFlicker 1.1s ease-in-out infinite; }
+  @keyframes hotFlicker { 0%,100% { transform: scale(1) rotate(-4deg); filter: brightness(1); } 25% { transform: scale(1.14,1.2) rotate(3deg); filter: brightness(1.25); }
+    50% { transform: scale(.95,1.05) rotate(-2deg); } 75% { transform: scale(1.1,1.16) rotate(4deg); filter: brightness(1.2); } }
+  .game.is-hot { border-color: rgba(255,122,24,.55); box-shadow: 0 0 0 1px rgba(255,122,24,.25), 0 18px 40px -20px rgba(255,90,20,.55); }
+  @media (prefers-reduced-motion: reduce) { .hot-flame { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -4291,6 +4302,12 @@
       enabled = !!(j && j.enabled);
       if (!enabled) return;
       liveGames = (j.games || ["gamevault"]).filter(function (k) { return cards[k]; });
+      (j.hot || []).forEach(function (k) {   // the games players loaded most this week get a fire badge
+        var c = cards[k]; if (!c || c.querySelector(".hot-badge")) return;
+        var b = document.createElement("span"); b.className = "hot-badge"; b.setAttribute("aria-label", "Hot game");
+        b.innerHTML = '<span class="hot-flame" aria-hidden="true">🔥</span>HOT';
+        c.classList.add("is-hot"); c.appendChild(b);
+      });
       var on = liveGames.map(gname), off = Object.keys(cards).filter(function (k) { return liveGames.indexOf(k) < 0; });
       payOn = { card: !!j.card, paypal: !!j.paypal, chime: !!j.chime, paypal_send: !!j.paypal_send };
       // The Top up panel's plain Stripe / PayPal links carry no wallet tag, so nobody can tell whose payment it is
