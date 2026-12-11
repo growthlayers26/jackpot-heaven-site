@@ -1222,6 +1222,37 @@
   input, select, textarea { font-size: 18px; }
   p, li { line-height: 1.6; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+  /* Phone first screen: one calm hero instead of two stacked banners (the refer offer lives in its own section just below). */
+  .lux { display: none; }
+  @media (max-width: 760px) {
+    .lux { display: block; position: relative; overflow: hidden; text-align: center; margin: 6px 0 4px; padding: 34px 22px 24px;
+      border-radius: 22px; border: 1px solid rgba(233,196,106,.28);
+      background: radial-gradient(120% 70% at 50% 0%, rgba(244,193,60,.20), transparent 62%), linear-gradient(180deg, #121a42 0%, #0a1030 100%);
+      box-shadow: 0 24px 50px -28px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }
+    .lux::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 1px; transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .lux-eyebrow { display: block; font: 600 13px/1 Cinzel, serif; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; padding-left: .32em; }
+    .lux-title { font: 600 40px/1.04 "Cormorant Garamond", Georgia, serif; letter-spacing: -.005em; margin: 0 0 14px; color: #fff; }
+    .lux-title em { font-style: italic; font-weight: 600; background: linear-gradient(180deg, #ffe9a8, #f4c13c 60%, #c98f1a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lux-sub { margin: 0 auto 22px; max-width: 290px; font-size: 17px; line-height: 1.5; color: #c9d1e8; }
+    .lux-cta { display: grid; gap: 10px; }
+    .lux .lux-main { width: 100%; min-height: 54px; font-size: 17px; letter-spacing: .02em; border-radius: 14px;
+      background: linear-gradient(180deg, #ffd96a, #f4c13c 55%, #e0a61f); box-shadow: 0 10px 26px -10px rgba(244,193,60,.7), inset 0 1px 0 rgba(255,255,255,.45);
+      position: relative; overflow: hidden; }
+    .lux .lux-main::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent); animation: luxShine 5.5s ease-in-out infinite; }
+    @keyframes luxShine { 0%, 62% { left: -60%; } 100% { left: 130%; } }
+    @media (prefers-reduced-motion: reduce) { .lux .lux-main::after { animation: none; display: none; } }
+    .lux .lux-ghost { width: 100%; min-height: 50px; border-radius: 14px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.22); }
+    .lux-fine { margin: 14px 0 0; font-size: 14px; color: #9aa6c6; }
+    .lux-trust { list-style: none; margin: 20px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.08);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .lux-trust li { display: grid; justify-items: center; gap: 6px; font-size: 14px; line-height: 1.25; color: #c9d1e8; }
+    .lux-trust .ico { width: 22px; height: 22px; color: var(--gold); }
+    .lobby .banners { display: none; }
+    .chips.tiles { margin-top: 18px; }
+  }
 </style>
 </head>
 <body id="top">
@@ -1517,6 +1548,21 @@
   <!-- Lobby: offers + quick menu -->
   <section class="lobby" id="lobby">
     <div class="wrap">
+      <div class="lux" data-lux>
+        <span class="lux-eyebrow">The Royal Floor</span>
+        <h1 class="lux-title">Heavenly jackpots.<br><em>Royal payouts.</em></h1>
+        <p class="lux-sub">Add money, pick a game and play. Our team is only a message away.</p>
+        <div class="lux-cta">
+          <button class="btn btn-primary lux-main" type="button" data-topup>Claim your 50% match</button>
+          <a class="btn lux-ghost" href="#games">Browse games</a>
+        </div>
+        <p class="lux-fine">Deposit $20, play with $30. First deposit only. Terms apply. 18+</p>
+        <ul class="lux-trust" aria-label="Why players trust us">
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Secure wallet</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Team in chat</li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Play responsibly</li>
+        </ul>
+      </div>
       <div class="banners">
         <div class="banner b-refer">
           <div class="banner-copy">
