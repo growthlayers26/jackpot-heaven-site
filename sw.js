@@ -2,7 +2,7 @@
 // Pages: always try the network first (so players see the latest offers), fall back
 // to the last copy if they're offline. Site images/icons: serve the saved copy and
 // refresh it in the background. Chat, sign-in, payments and other sites are never touched.
-var CACHE = "jh-site-v64";
+var CACHE = "jh-site-v65";
 var PRECACHE = [
   "/",
   "/privacy.html",
@@ -57,7 +57,7 @@ self.addEventListener("fetch", function (event) {
   }
 });
 
-// Phone notifications from our chat server: an agent's reply, a deposit that's in. Tapping one opens the chat.
+// Phone notifications from our chat server: an agent's reply, a deposit that's in (tap: the chat), an offer (tap: the site).
 self.addEventListener("push", function (event) {
   var d = {};
   try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : "" }; }
@@ -65,7 +65,7 @@ self.addEventListener("push", function (event) {
     body: d.body || "You have a new message.",
     icon: "/assets/icons/icon-192.png",
     badge: "/assets/icons/badge-96.png",
-    tag: "chat",
+    tag: d.tag === "offer" ? "offer" : "chat",   // a new offer replaces an old one, not a chat message
     renotify: true,
     data: { url: d.url || "/?chat=1" }
   }));
