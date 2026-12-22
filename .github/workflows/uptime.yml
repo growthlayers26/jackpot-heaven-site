@@ -23,8 +23,10 @@ jobs:
           fail=""
           check () {
             for try in 1 2 3; do
-              code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$2")
+              # "|| true": a timeout (curl exit 28, code 000) must lead to a retry, not end the whole check
+              code=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$2" || true)
               [ "$code" = "200" ] && { echo "OK   $1"; return; }
+              echo "retry $1 (try $try got $code)"
               sleep 15
             done
             echo "DOWN $1 ($2 -> $code)"; fail="$fail- **$1**: $2 returned $code%0A"
